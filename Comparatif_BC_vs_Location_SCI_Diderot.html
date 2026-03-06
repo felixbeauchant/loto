@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparatif BC vs Location — SCI Diderot Crozatier</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f0f4f8;color:#1a202c;line-height:1.5}
+.container{max-width:1400px;margin:0 auto;padding:20px}
+h1{font-size:1.6rem;color:#1B3A5C;margin-bottom:4px}
+h2{font-size:1.15rem;color:#2E5A88;margin:20px 0 10px;border-bottom:2px solid #D6E4F0;padding-bottom:6px}
+h3{font-size:1rem;color:#1B3A5C;margin:12px 0 6px}
+.subtitle{color:#64748b;font-size:.85rem;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.card-orange{border-left:4px solid #E65100}
+.card-green{border-left:4px solid #2E7D32}
+.card-blue{border-left:4px solid #1B3A5C}
+.card-gold{border-left:4px solid #8B6914}
+.metric{font-size:1.8rem;font-weight:700;margin:4px 0}
+.metric-sm{font-size:1.2rem;font-weight:600}
+.label{font-size:.75rem;color:#64748b;text-transform:uppercase;letter-spacing:.5px}
+.label-lg{font-size:.85rem;color:#475569}
+.green{color:#2E7D32}.orange{color:#E65100}.red{color:#C62828}.blue{color:#1B3A5C}.gold{color:#8B6914}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.7rem;font-weight:600}
+.tag-green{background:#E8F5E9;color:#2E7D32}
+.tag-orange{background:#FFF3E0;color:#E65100}
+.tag-gold{background:#FFF8E1;color:#8B6914}
+table{width:100%;border-collapse:collapse;font-size:.8rem;margin:8px 0}
+th{background:#1B3A5C;color:#fff;padding:8px 6px;text-align:center;font-weight:600;font-size:.75rem}
+td{padding:6px;border-bottom:1px solid #e2e8f0;text-align:center}
+tr:nth-child(even){background:#f8fafc}
+tr:hover{background:#EBF1F8}
+.td-left{text-align:left;font-weight:600;color:#1B3A5C}
+.th-or{background:#E65100}
+.th-gn{background:#2E7D32}
+.th-bl{background:#1B3A5C}
+.highlight-gn{background:#E8F5E9;font-weight:700;color:#2E7D32}
+.highlight-or{background:#FFF3E0;font-weight:700;color:#E65100}
+.highlight-total{background:#1B3A5C;color:#fff;font-weight:700;font-size:.85rem}
+.bar-container{display:flex;align-items:center;gap:6px;margin:3px 0}
+.bar{height:18px;border-radius:4px;min-width:2px;transition:width .3s}
+.bar-or{background:linear-gradient(90deg,#FF8A65,#E65100)}
+.bar-gn{background:linear-gradient(90deg,#81C784,#2E7D32)}
+.bar-label{font-size:.7rem;color:#475569;white-space:nowrap;min-width:60px;text-align:right}
+.bar-value{font-size:.7rem;font-weight:600;min-width:60px}
+.controls{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.controls label{font-size:.8rem;color:#475569;display:block;margin-bottom:2px}
+.controls input[type=range]{width:100%;margin:4px 0}
+.controls .val{font-size:.9rem;font-weight:700;color:#1B3A5C}
+.flex{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.note{font-size:.72rem;color:#94a3b8;font-style:italic;margin-top:8px}
+.verdict-box{background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border:2px solid #2E7D32;border-radius:12px;padding:16px;margin:16px 0}
+.verdict-box h3{color:#1B5E20;margin-bottom:8px}
+.sources{font-size:.72rem;color:#94a3b8;margin-top:20px;border-top:1px solid #e2e8f0;padding-top:12px}
+@media(max-width:900px){.grid,.grid3{grid-template-columns:1fr}}
+@media print{body{background:#fff}.container{max-width:100%}.controls{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div style="text-align:center;margin-bottom:20px">
+<div style="font-size:.75rem;color:#C62828;font-weight:700;letter-spacing:2px">CONFIDENTIEL</div>
+<h1>COMPARATIF FINANCIER : BAIL À CONSTRUCTION vs LOCATION EN L'ÉTAT</h1>
+<div class="subtitle">SCI Diderot Crozatier — 49-51 Bd Diderot, 75012 Paris — Mars 2026 | Horizon 25 ans</div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls" id="controls">
+<h3>⚙️ Paramètres ajustables</h3>
+<div class="grid" style="margin-top:10px">
+<div>
+<label>Pas-de-porte (bail à construction) : <span class="val" id="pdp_val">3,0 M€</span></label>
+<input type="range" id="pdp" min="1000000" max="4000000" step="100000" value="3000000">
+</div>
+<div>
+<label>Loyer BC annuel : <span class="val" id="lbc_val">100 K€/an</span></label>
+<input type="range" id="lbc" min="30000" max="150000" step="5000" value="100000">
+</div>
+<div>
+<label>Taux d'indexation (ILC/ILAT) : <span class="val" id="idx_val">2,5%</span></label>
+<input type="range" id="idx" min="1.0" max="4.0" step="0.1" value="2.5">
+</div>
+<div>
+<label>Vacance structurelle (location état) : <span class="val" id="vac_val">8%</span></label>
+<input type="range" id="vac" min="0" max="25" step="1" value="8">
+</div>
+</div>
+</div>
+
+<!-- KEY METRICS -->
+<div id="dashboard"></div>
+
+</div>
+
+<script>
+const FMT = n => {
+    if(Math.abs(n)>=1e6) return (n/1e6).toFixed(1).replace('.',',')+' M€';
+    if(Math.abs(n)>=1e3) return Math.round(n/1e3)+' K€';
+    return Math.round(n)+' €';
+};
+const PCT = n => (n*100).toFixed(1).replace('.',',')+' %';
+const NF = n => n.toLocaleString('fr-FR');
+
+// Fixed params
+const VLA = 366618, VLB = 509821, RP = 244154, RA = 48368;
+const CNR_BASE = 20*1047, CAPEX = 50000, HON = 0.15;
+const CAP_A = 0.06, CAP_B = 0.05, DISC = 0.05, H = 25;
+
+function calc() {
+    const pdp = +document.getElementById('pdp').value;
+    const lbc = +document.getElementById('lbc').value;
+    const idx = +document.getElementById('idx').value / 100;
+    const vac = +document.getElementById('vac').value / 100;
+
+    document.getElementById('pdp_val').textContent = FMT(pdp);
+    document.getElementById('lbc_val').textContent = Math.round(lbc/1000)+' K€/an';
+    document.getElementById('idx_val').textContent = (idx*100).toFixed(1)+'%';
+    document.getElementById('vac_val').textContent = Math.round(vac*100)+'%';
+
+    let van_lc=0, van_bc=0, tot_lc=0, tot_bc=0;
+    const rows = [];
+
+    for(let y=0; y<=H; y++){
+        const ix = Math.pow(1+idx, y), df = Math.pow(1+DISC, -y);
+        let lb, vc, nla, rpa, tl, p, lbcY, rpaB, tb;
+
+        if(y===0){
+            lb=0; vc=CAPEX+HON*VLA; nla=-vc; rpa=RP+RA; tl=nla+rpa;
+            p=pdp; lbcY=0; rpaB=RP+RA; tb=p+rpaB;
+        } else if(y===1){
+            lb=VLA*ix*0.5; vc=CNR_BASE*ix+VLA*ix*vac; nla=lb-vc; rpa=(RP+RA)*(1+idx); tl=nla+rpa;
+            p=0; lbcY=lbc*ix; rpaB=(RP+RA)*ix; tb=lbcY+rpaB;
+        } else {
+            lb=VLA*ix; vc=CNR_BASE*ix+lb*vac; nla=lb-vc; rpa=(RP+RA)*ix; tl=nla+rpa;
+            p=0; lbcY=lbc*ix; rpaB=(RP+RA)*ix; tb=lbcY+rpaB;
+        }
+
+        van_lc+=tl*df; van_bc+=tb*df; tot_lc+=tl; tot_bc+=tb;
+        rows.push({y, lb, vc, nla, rpa, tl, p, lbcY, rpaB, tb, van_lc, van_bc});
+    }
+
+    const la25 = VLA*Math.pow(1+idx,25), lb25 = VLB*Math.pow(1+idx,25);
+    const vrl = la25/CAP_A, vrb = lb25/CAP_B;
+    const gtLoc = tot_lc+vrl, gtBC = tot_bc+vrb;
+    const delta = gtBC-gtLoc;
+
+    // Render dashboard
+    let html = '';
+
+    // KPI cards
+    html += '<div class="grid3">';
+    html += `<div class="card card-orange"><div class="label">Option A — Location en l'état</div>
+        <div class="metric orange">${FMT(gtLoc)}</div>
+        <div class="label-lg">Total flux + valeur résiduelle (25 ans)</div>
+        <div style="margin-top:8px"><span class="label">Flux cumulés</span> <span class="metric-sm">${FMT(tot_lc)}</span></div>
+        <div><span class="label">Valeur résiduelle</span> <span class="metric-sm">${FMT(vrl)}</span></div>
+        <div><span class="label">VAN (5%)</span> <span class="metric-sm">${FMT(van_lc)}</span></div></div>`;
+    html += `<div class="card card-green"><div class="label">Option B — Bail à construction</div>
+        <div class="metric green">${FMT(gtBC)}</div>
+        <div class="label-lg">Total flux + valeur de réversion (25 ans)</div>
+        <div style="margin-top:8px"><span class="label">Flux cumulés</span> <span class="metric-sm">${FMT(tot_bc)}</span></div>
+        <div><span class="label">Valeur réversion</span> <span class="metric-sm green">${FMT(vrb)}</span></div>
+        <div><span class="label">VAN (5%)</span> <span class="metric-sm">${FMT(van_bc)}</span></div></div>`;
+    html += `<div class="card card-blue"><div class="label">Écart en faveur du BC</div>
+        <div class="metric ${delta>=0?'green':'red'}">${delta>=0?'+':''}${FMT(delta)}</div>
+        <div class="label-lg">${delta>=0?'Le bail à construction crée plus de valeur':'La location en l\'état est supérieure'}</div>
+        <div style="margin-top:8px"><span class="label">Écart flux</span> <span class="metric-sm">${FMT(tot_bc-tot_lc)}</span></div>
+        <div><span class="label">Écart résiduel</span> <span class="metric-sm green">${FMT(vrb-vrl)}</span></div>
+        <div><span class="label">Écart VAN</span> <span class="metric-sm">${FMT(van_bc-van_lc)}</span></div></div>`;
+    html += '</div>';
+
+    // Visual comparison bars
+    html += '<div class="card card-blue" style="margin-bottom:16px"><h3>Comparaison visuelle des composantes</h3>';
+    const maxVal = Math.max(gtLoc, gtBC);
+    const items = [
+        ['Flux cumulés 25 ans', tot_lc, tot_bc],
+        ['Valeur résiduelle / réversion', vrl, vrb],
+        ['TOTAL', gtLoc, gtBC]
+    ];
+    for(const [label, a, b] of items){
+        html += `<div style="margin:10px 0"><div style="font-size:.8rem;font-weight:600;color:#475569;margin-bottom:2px">${label}</div>`;
+        html += `<div class="bar-container"><span class="bar-label">Location</span><div class="bar bar-or" style="width:${Math.max(a/maxVal*100,1)}%"></div><span class="bar-value orange">${FMT(a)}</span></div>`;
+        html += `<div class="bar-container"><span class="bar-label">BC</span><div class="bar bar-gn" style="width:${Math.max(b/maxVal*100,1)}%"></div><span class="bar-value green">${FMT(b)}</span></div>`;
+        html += '</div>';
+    }
+    html += '</div>';
+
+    // Tableau de décision multicritères
+    html += '<h2>Tableau de décision multicritères</h2>';
+    html += '<table><tr><th class="th-bl" style="text-align:left;width:22%">Critère</th><th class="th-or" style="width:28%">Location en l\'état</th><th class="th-gn" style="width:28%">Bail à construction</th><th class="th-bl" style="width:12%">Verdict</th></tr>';
+    const criteria = [
+        ['Investissement SCI','~50-100 K€ (rafraîch.)','0 € (preneur finance tout)','BC'],
+        ['Emprunt SCI requis','Non (sauf travaux > 5 K€)','Non → bypasse Art. 16 unanimité','BC'],
+        ['Capital immédiat (PDP)','0 €',FMT(pdp)+' immédiat','BC'],
+        ['Revenu an 1 (vacants)','~150 K€ net (après vacance)',Math.round(lbc/1000)+' K€/an (loyer BC)','='],
+        ['Flux cumulés 25 ans',FMT(tot_lc),FMT(tot_bc),tot_lc>tot_bc?'LOC':'BC'],
+        ['Valeur résiduelle an 25',FMT(vrl)+' (activité, cap 6%)',FMT(vrb)+' (bureaux, cap 5%)','BC'],
+        ['TOTAL flux + résiduel',FMT(gtLoc),FMT(gtBC),delta>=0?'BC':'LOC'],
+        ['Exploitation du PC (08/2027)','PC non exploité → perte ~5 M€','PC transféré → exploité dans délais','BC'],
+        ['Rachat parts sortants (70%)','Impossible (pas de capital)','Finançable par pas-de-porte','BC'],
+        ['Risque locatif','SCI assume (vacance, impayés)','Preneur assume (sous-location)','BC'],
+        ['Risque travaux / construction','Limité (pas de travaux lourds)','Preneur assume intégralement','BC'],
+        ['Complexité de montage','Faible (bail commercial)','Moyenne-haute (notaire + fiscaliste)','LOC'],
+        ['Délai de mise en œuvre','3-6 mois','6-9 mois','LOC'],
+        ['Copropriété (loi 1965)','Question limitée','AG copro requise (Art. 8)','LOC'],
+        ['Gouvernance post-opération','Inchangée (38 associés, blocage)','Simplifiée (rachat → < 15 assoc.)','BC'],
+        ['Fiscalité SCI (IR)','Revenus fonciers imposés N','PDP étalé Art. 33 bis CGI','BC'],
+        ['Réversibilité','Totale (résiliation possible)','Faible (engagement 25-40 ans)','LOC'],
+    ];
+    let bcW=0, locW=0, eqW=0;
+    for(const [c,l,b,v] of criteria){
+        const tag = v==='BC'?'<span class="tag tag-green">🟢 BC</span>':v==='LOC'?'<span class="tag tag-orange">🟠 Location</span>':'<span class="tag tag-gold">🟠 Similaire</span>';
+        const lcBg = v==='LOC'?'highlight-or':''; const bcBg = v==='BC'?'highlight-gn':'';
+        html += `<tr><td class="td-left">${c}</td><td class="${lcBg}">${l}</td><td class="${bcBg}">${b}</td><td>${tag}</td></tr>`;
+        if(v==='BC') bcW++; else if(v==='LOC') locW++; else eqW++;
+    }
+    html += `<tr class="highlight-total"><td style="text-align:left">SCORE</td><td>${locW} critères</td><td>${bcW} critères</td><td>${eqW} ex-aequo</td></tr>`;
+    html += '</table>';
+
+    // Verdict
+    html += `<div class="verdict-box"><h3>🏆 VERDICT</h3>
+    <p>Sur ${criteria.length} critères, le <strong>bail à construction l'emporte ${bcW} à ${locW}</strong> (${eqW} similaire${eqW>1?'s':''}).</p>
+    <p style="margin-top:6px">L'avantage financier total est de <strong class="green">${delta>=0?'+':''}${FMT(delta)}</strong> sur 25 ans, porté essentiellement par la <strong>valeur de réversion gratuite</strong> des bureaux restructurés (${FMT(vrb)} vs ${FMT(vrl)} en local d'activité).</p>
+    <p style="margin-top:6px">Le bail à construction est la <strong>seule option qui résout simultanément</strong> les trois impasses : le conflit actionnarial (PDP → rachat parts), l'exploitation du PC dans les délais, et la valorisation patrimoniale à long terme.</p>
+    <p style="margin-top:6px;color:#E65100"><strong>La location en l'état reste la solution de repli</strong> si aucun preneur de bail à construction n'est trouvé dans les 12 mois.</p></div>`;
+
+    // Flux table (selected years)
+    html += '<h2>Projection des flux sur 25 ans (années clés)</h2>';
+    html += '<table><tr><th>An</th><th class="th-or" colspan="3">LOCATION EN L\'ÉTAT</th><th class="th-gn" colspan="3">BAIL À CONSTRUCTION</th><th class="th-bl">Écart</th></tr>';
+    html += '<tr><th></th><th class="th-or">Loyer net act.</th><th class="th-or">Total SCI</th><th class="th-or">VAN cum.</th><th class="th-gn">PDP / Loyer BC</th><th class="th-gn">Total SCI</th><th class="th-gn">VAN cum.</th><th class="th-bl">Δ VAN</th></tr>';
+    const showYears = [0,1,2,3,5,10,15,20,25];
+    for(const yr of showYears){
+        const r = rows[yr];
+        const dv = r.van_bc - r.van_lc;
+        html += `<tr><td><strong>${r.y}</strong></td>
+            <td>${FMT(r.nla)}</td><td><strong>${FMT(r.tl)}</strong></td><td>${FMT(r.van_lc)}</td>
+            <td>${r.p>0?FMT(r.p):FMT(r.lbcY)}</td><td><strong>${FMT(r.tb)}</strong></td><td>${FMT(r.van_bc)}</td>
+            <td class="${dv>=0?'highlight-gn':'highlight-or'}">${dv>=0?'+':''}${FMT(dv)}</td></tr>`;
+    }
+    html += `<tr class="highlight-total"><td>Total</td><td></td><td>${FMT(tot_lc)}</td><td>${FMT(van_lc)}</td><td></td><td>${FMT(tot_bc)}</td><td>${FMT(van_bc)}</td><td>${FMT(van_bc-van_lc)}</td></tr>`;
+    html += '</table>';
+
+    // Sources
+    html += `<div class="sources">
+    <strong>Sources :</strong> BPCE Expertises Immobilières (15/10/2025) : H1 10,51 M€, H2 10,16 M€, H3 15,10 M€ | VLM activité 350 €/m²/an, bureaux 650 €/m²/an |
+    Devis Ocellis #2306B545 (13/06/2023) : 2 842 336 € HT / 3 410 804 € TTC |
+    PC 075 112 20 V0023 validé 29/03/2022 (TA Paris 08/02/2024) |
+    Bail La Poste 01/04/2022 : 244 154 €/an (ILC, 3/6/9) |
+    Comptes annuels 31/12/2024 : 292 522 € revenus locatifs |
+    CCH L.251-1 à L.251-9 (bail à construction) | CGI Art. 33 bis (régime fiscal BC) | Loi 65-557 du 10/07/1965 (copropriété)
+    </div>`;
+
+    document.getElementById('dashboard').innerHTML = html;
+}
+
+// Event listeners
+['pdp','lbc','idx','vac'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calc);
+});
+
+// Initial calc
+calc();
+</script>
+</body>
+</html>
